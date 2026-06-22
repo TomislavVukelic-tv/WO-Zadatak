@@ -1,0 +1,100 @@
+﻿@page
+@model WO_Zadatak.Pages.Partners.CreateModel
+@{
+	ViewData["Title"] = "Unos partnera";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+	<h1 class="h3 mb-0">Unos partnera</h1>
+	<a class="btn btn-outline-secondary" asp-page="/Index">&larr; Natrag na listu</a>
+</div>
+
+@if (Model.SaveError is not null)
+{
+	<div class="alert alert-danger" role="alert">@Model.SaveError</div>
+}
+
+<div class="card">
+	<div class="card-body">
+		<form method="post" novalidate>
+			<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+			<div class="row g-3">
+				<div class="col-md-6">
+					<label asp-for="Input.FirstName" class="form-label"></label>
+					<input asp-for="Input.FirstName" class="form-control" maxlength="255" />
+					<span asp-validation-for="Input.FirstName" class="text-danger"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Input.LastName" class="form-label"></label>
+					<input asp-for="Input.LastName" class="form-control" maxlength="255" />
+					<span asp-validation-for="Input.LastName" class="text-danger"></span>
+				</div>
+
+				<div class="col-12">
+					<label asp-for="Input.Address" class="form-label"></label>
+					<input asp-for="Input.Address" class="form-control" maxlength="500" />
+					<span asp-validation-for="Input.Address" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-6">
+					<label asp-for="Input.PartnerNumber" class="form-label"></label>
+					<input asp-for="Input.PartnerNumber" class="form-control" inputmode="numeric" maxlength="20" placeholder="20 znamenki" />
+					<span asp-validation-for="Input.PartnerNumber" class="text-danger"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Input.CroatianPIN" class="form-label"></label>
+					<input asp-for="Input.CroatianPIN" class="form-control" inputmode="numeric" maxlength="11" placeholder="11 znamenki (neobavezno)" />
+					<span asp-validation-for="Input.CroatianPIN" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-6">
+					<label asp-for="Input.PartnerTypeId" class="form-label"></label>
+					<select asp-for="Input.PartnerTypeId" class="form-select">
+						<option value="">-- Odaberite tip --</option>
+						<option value="1">Personal</option>
+						<option value="2">Legal</option>
+					</select>
+					<span asp-validation-for="Input.PartnerTypeId" class="text-danger"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Input.Gender" class="form-label"></label>
+					<select asp-for="Input.Gender" class="form-select">
+						<option value="">-- Odaberite spol --</option>
+						<option value="M">M</option>
+						<option value="F">F</option>
+						<option value="N">N</option>
+					</select>
+					<span asp-validation-for="Input.Gender" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-6">
+					<label asp-for="Input.ExternalCode" class="form-label"></label>
+					<input asp-for="Input.ExternalCode" class="form-control" maxlength="20" placeholder="10-20 znakova" />
+					<span asp-validation-for="Input.ExternalCode" class="text-danger"></span>
+				</div>
+				<div class="col-md-6">
+					<label asp-for="Input.CreatedByUser" class="form-label"></label>
+					<input asp-for="Input.CreatedByUser" class="form-control" type="email" maxlength="255" />
+					<span asp-validation-for="Input.CreatedByUser" class="text-danger"></span>
+				</div>
+
+				<div class="col-12">
+					<div class="form-check">
+						<input asp-for="Input.IsForeign" class="form-check-input" />
+						<label asp-for="Input.IsForeign" class="form-check-label"></label>
+					</div>
+				</div>
+			</div>
+
+			<div class="mt-4 d-flex gap-2">
+				<button type="submit" class="btn btn-primary">Spremi partnera</button>
+				<a class="btn btn-link" asp-page="/Index">Odustani</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,393 @@
+@page
+@model IndexModel
+@{
+	ViewData["Title"] = "Partneri";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+	<h1 class="h3 mb-0">Partneri</h1>
+	<div class="btn-group">
+		<a class="btn btn-primary" asp-page="/Partners/Create">+ Unos partnera</a>
+		<a class="btn btn-outline-primary" asp-page="/Policies/Create">Unos police</a>
+		<a class="btn btn-outline-secondary" href="/api/seed">Seed podataka</a>
+	</div>
+</div>
+
+@if (Model.LoadError is not null)
+{
+	<div class="alert alert-warning" role="alert">@Model.LoadError</div>
+}
+
+<form method="get" class="card card-body bg-light mb-3">
+	<div class="row g-3 align-items-end">
+		<div class="col-12 col-md-6 col-lg-3">
+			<label class="form-label" for="filterName">Ime i prezime</label>
+			<input type="text" class="form-control" id="filterName" name="Name" value="@Model.Name" placeholder="Pretraži po imenu" />
+		</div>
+		<div class="col-12 col-md-6 col-lg-3">
+			<label class="form-label" for="filterNumber">Broj partnera</label>
+			<input type="text" class="form-control" id="filterNumber" name="PartnerNumber" value="@Model.PartnerNumber" placeholder="Pretraži po broju" />
+		</div>
+		<div class="col-12 col-md-6 col-lg-2">
+			<label class="form-label" for="filterOib">OIB</label>
+			<input type="text" class="form-control" id="filterOib" name="Oib" value="@Model.Oib" placeholder="Pretraži po OIB-u" />
+		</div>
+		<div class="col-12 col-md-6 col-lg-2">
+			<label class="form-label" for="filterTip">Tip</label>
+			<select class="form-select" id="filterTip" name="Tip">
+				<option value="">Svi</option>
+				<option value="1" selected="@(Model.Tip == 1)">Personal</option>
+				<option value="2" selected="@(Model.Tip == 2)">Legal</option>
+			</select>
+		</div>
+		<div class="col-12 col-md-6 col-lg-2">
+			<label class="form-label" for="filterPageSize">Po stranici</label>
+			<select class="form-select" id="filterPageSize" name="PageSize">
+				@foreach (var size in IndexModel.PageSizeOptions)
+				{
+					<option value="@size" selected="@(Model.PageSize == size)">@size</option>
+				}
+			</select>
+		</div>
+		<div class="col-12 d-flex gap-2">
+			<button type="submit" class="btn btn-primary">Filtriraj</button>
+			<a class="btn btn-outline-secondary" asp-page="/Index">Poništi</a>
+		</div>
+	</div>
+</form>
+
+<div class="table-responsive">
+	<table class="table table-hover align-middle">
+		<thead class="table-light">
+			<tr>
+				<th scope="col">Ime i prezime</th>
+				<th scope="col">Broj partnera</th>
+				<th scope="col">OIB</th>
+				<th scope="col">Tip</th>
+				<th scope="col">Spol</th>
+				<th scope="col" class="text-center">Strani</th>
+				<th scope="col" class="text-end">Police</th>
+				<th scope="col" class="text-end">Iznos</th>
+				<th scope="col">Datum unosa (UTC)</th>
+				<th scope="col" class="text-end">Akcije</th>
+			</tr>
+		</thead>
+		<tbody>
+			@if (Model.Partners.Count == 0 && Model.LoadError is null)
+			{
+				<tr>
+					<td colspan="10" class="text-center text-muted py-4">Nema unesenih partnera.</td>
+				</tr>
+			}
+			@foreach (var p in Model.Partners)
+			{
+				var isNew = Model.NewPartnerId == p.PartnerId;
+				<tr class="partner-row @(isNew ? "table-success fw-bold" : null)"
+					role="button"
+					data-partner-id="@p.PartnerId"
+					data-partner-name="@p.FullName">
+					<td>
+						<span class="flag-indicator text-danger fw-bold me-1" title="Više od 5 polica ili iznos veći od 5000">@(p.IsFlagged ? "*" : "")</span>
+						@p.FullName
+					</td>
+					<td>@p.PartnerNumber</td>
+					<td>@(string.IsNullOrEmpty(p.CroatianPIN) ? "-" : p.CroatianPIN)</td>
+					<td>@p.PartnerTypeName</td>
+					<td>@p.Gender</td>
+					<td class="text-center">@(p.IsForeign ? "Da" : "Ne")</td>
+					<td class="text-end cell-policy-count">@p.PolicyCount</td>
+					<td class="text-end cell-policy-amount">@p.TotalPolicyAmount.ToString("N2")</td>
+					<td>@p.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+					<td class="text-end">
+						<button type="button"
+								class="btn btn-sm btn-outline-success add-policy-row"
+								title="Dodaj policu za ovog partnera"
+								aria-label="Dodaj policu">
+							<span aria-hidden="true">+</span>
+						</button>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
+
+@if (Model.LoadError is null && Model.TotalCount > 0)
+{
+	var from = (Model.PageNumber - 1) * Model.PageSize + 1;
+	var to = Math.Min(Model.PageNumber * Model.PageSize, Model.TotalCount);
+	var window = Model.GetPageWindow();
+
+	<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+		<small class="text-muted">Prikazano @from-@to od @Model.TotalCount partnera</small>
+
+		@if (Model.TotalPages > 1)
+		{
+			<nav aria-label="Stranice">
+				<ul class="pagination mb-0">
+					<li class="page-item @(Model.PageNumber <= 1 ? "disabled" : null)">
+						<a class="page-link" aria-label="Prethodna"
+						   asp-route-Name="@Model.Name" asp-route-PartnerNumber="@Model.PartnerNumber"
+						   asp-route-Oib="@Model.Oib" asp-route-Tip="@Model.Tip"
+						   asp-route-PageSize="@Model.PageSize" asp-route-PageNumber="@(Model.PageNumber - 1)">&laquo;</a>
+					</li>
+
+					@foreach (var p in window)
+					{
+						if (p is null)
+						{
+							<li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+						}
+						else
+						{
+							<li class="page-item @(p == Model.PageNumber ? "active" : null)">
+								<a class="page-link"
+								   asp-route-Name="@Model.Name" asp-route-PartnerNumber="@Model.PartnerNumber"
+								   asp-route-Oib="@Model.Oib" asp-route-Tip="@Model.Tip"
+								   asp-route-PageSize="@Model.PageSize" asp-route-PageNumber="@p">@p</a>
+							</li>
+						}
+					}
+
+					<li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : null)">
+						<a class="page-link" aria-label="Sljedeća"
+						   asp-route-Name="@Model.Name" asp-route-PartnerNumber="@Model.PartnerNumber"
+						   asp-route-Oib="@Model.Oib" asp-route-Tip="@Model.Tip"
+						   asp-route-PageSize="@Model.PageSize" asp-route-PageNumber="@(Model.PageNumber + 1)">&raquo;</a>
+					</li>
+				</ul>
+			</nav>
+		}
+	</div>
+}
+
+
+<div class="modal fade" id="partnerModal" tabindex="-1" aria-labelledby="partnerModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="partnerModalLabel">Detalji partnera</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+			</div>
+			<div class="modal-body" id="partnerModalBody">
+				<div class="text-center text-muted py-4">Učitavanje...</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zatvori</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<div class="modal fade" id="policyModal" tabindex="-1" aria-labelledby="policyModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<form id="policyForm" novalidate>
+				<div class="modal-header">
+					<h5 class="modal-title" id="policyModalLabel">Unos police</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+				</div>
+				<div class="modal-body">
+					<div class="alert alert-danger d-none" role="alert" id="policyFormError"></div>
+
+					<input type="hidden" id="policyPartnerId" name="PartnerId" />
+
+					<div class="mb-3">
+						<label class="form-label" for="policyPartnerName">Partner</label>
+						<input type="text" class="form-control" id="policyPartnerName" readonly />
+						<div class="invalid-feedback d-block" id="err-PartnerId"></div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label" for="policyNumber">Broj police</label>
+						<input type="text" class="form-control" id="policyNumber" name="PolicyNumber"
+							   maxlength="15" placeholder="10-15 znakova" />
+						<div class="invalid-feedback d-block" id="err-PolicyNumber"></div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label" for="policyAmount">Iznos police</label>
+						<input type="number" class="form-control" id="policyAmount" name="Amount"
+							   step="0.01" min="0.01" />
+						<div class="invalid-feedback d-block" id="err-Amount"></div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Odustani</button>
+					<button type="submit" class="btn btn-primary" id="policySubmitBtn">Spremi policu</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		(() => {
+			const detailsModal = new bootstrap.Modal(document.getElementById("partnerModal"));
+			const detailsBody = document.getElementById("partnerModalBody");
+
+
+			document.querySelectorAll(".partner-row").forEach((tr) => {
+				tr.addEventListener("click", () => loadDetails(tr.dataset.partnerId));
+			});
+
+			const policyModal = new bootstrap.Modal(document.getElementById("policyModal"));
+			const form = document.getElementById("policyForm");
+			const hiddenId = document.getElementById("policyPartnerId");
+			const fixedName = document.getElementById("policyPartnerName");
+			const formError = document.getElementById("policyFormError");
+			const submitBtn = document.getElementById("policySubmitBtn");
+			const fields = ["PartnerId", "PolicyNumber", "Amount"];
+
+
+			document.querySelectorAll(".add-policy-row").forEach((btn) => {
+				btn.addEventListener("click", (e) => {
+					e.stopPropagation();
+					const { partnerId, partnerName } = btn.closest(".partner-row").dataset;
+					clearErrors();
+					form.reset();
+					fixedName.value = partnerName;
+					hiddenId.value = partnerId;
+					policyModal.show();
+				});
+			});
+
+			form.addEventListener("submit", async (e) => {
+				e.preventDefault();
+				clearErrors();
+
+				const payload = {
+					PartnerId: Number.parseInt(hiddenId.value, 10) || 0,
+					PolicyNumber: document.getElementById("policyNumber").value.trim(),
+					Amount: Number.parseFloat(document.getElementById("policyAmount").value),
+				};
+
+				submitBtn.disabled = true;
+
+				try {
+					const response = await fetch("/api/policies", {
+						method: "POST",
+						headers: { "Content-Type": "application/json", Accept: "application/json" },
+						body: JSON.stringify(payload),
+					});
+
+					if (response.status === 400) {
+						const problem = await response.json();
+						showFieldErrors(problem.errors);
+						return;
+					}
+					if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+					updateRow(await response.json());
+					policyModal.hide();
+				} catch {
+					formError.textContent = "Spremanje police nije uspjelo. Pokušajte ponovno.";
+					formError.classList.remove("d-none");
+				} finally {
+					submitBtn.disabled = false;
+				}
+			});
+
+
+			function clearErrors () {
+				formError.classList.add("d-none");
+				formError.textContent = "";
+				fields.forEach((field) => (document.getElementById(`err-${field}`).textContent = ""));
+			};
+
+			function showFieldErrors (errors = {}) {
+				fields.forEach((field) => {
+					document.getElementById(`err-${field}`).textContent = errors[field]?.join(" ") ?? "";
+				});
+			};
+
+			function updateRow({ partnerId, policyCount, totalPolicyAmount, isFlagged }) {
+				const tr = document.querySelector(`.partner-row[data-partner-id="${partnerId}"]`);
+				if (!tr) return;
+
+				tr.querySelector(".cell-policy-count").textContent = policyCount;
+				tr.querySelector(".cell-policy-amount").textContent = formatAmount(totalPolicyAmount);
+				tr.querySelector(".flag-indicator").textContent = isFlagged ? "*" : "";
+
+				tr.classList.add("table-warning");
+				setTimeout(() => tr.classList.remove("table-warning"), 1500);
+			};
+
+			function renderPoliciesTable (policies = []) {
+				if (policies.length === 0) {
+					return `<div class="text-muted py-2">Nema polica za ovog partnera.</div>`;
+				}
+
+				const rows = policies
+					.map(
+						({ policyNumber, amount, createdAtUtc }) => `
+							<tr>
+								<td>${escapeHtml(policyNumber)}</td>
+								<td class="text-end">${formatAmount(amount)}</td>
+								<td class="text-end">${formatDateTime(createdAtUtc)}</td>
+							</tr>`
+					)
+					.join("");
+
+				return `
+					<div class="table-responsive">
+						<table class="table table-sm table-striped align-middle mb-0">
+							<thead class="table-light">
+								<tr>
+									<th scope="col">Broj police</th>
+									<th scope="col" class="text-end">Iznos</th>
+									<th scope="col" class="text-end">Datum (UTC)</th>
+								</tr>
+							</thead>
+							<tbody>${rows}</tbody>
+						</table>
+					</div>`;
+			};
+
+			function renderDetails({details, policies}) {
+				const flag = details.isFlagged ? ` <span class="text-danger fw-bold">*</span>` : "";
+
+				const detailsCol = `
+					<dl class="row mb-0">
+						${detailRow("Ime i prezime", escapeHtml(details.fullName) + flag)}
+						${detailRow("Adresa", escapeHtml(details.address) || "-")}
+						${detailRow("Broj partnera", escapeHtml(details.partnerNumber))}
+						${detailRow("OIB", escapeHtml(details.croatianPIN) || "-")}
+						${detailRow("Tip", details.partnerTypeId === 1 ? "Personal" : "Legal")}
+						${detailRow("Spol", escapeHtml(details.gender))}
+						${detailRow("Strani", details.isForeign ? "Da" : "Ne")}
+						${detailRow("Eksterni kod", escapeHtml(details.externalCode))}
+						${detailRow("Unio korisnik", escapeHtml(details.createdByUser))}
+						${detailRow("Datum unosa (UTC)", formatDateTime(details.createdAtUtc))}
+						${detailRow("Broj polica", details.policyCount)}
+						${detailRow("Ukupan iznos", formatAmount(details.totalPolicyAmount))}
+					</dl>`;
+
+				detailsBody.innerHTML = `
+					<div class="row g-4">
+						<div class="col-12 col-lg-6">${detailsCol}</div>
+						<div class="col-12 col-lg-6">
+							<h6 class="mb-2">Police</h6>
+							${renderPoliciesTable(policies)}
+						</div>
+					</div>`;
+			};
+
+			const loadDetails = async (id) => {
+				detailsBody.innerHTML = `<div class="text-center text-muted py-4">Učitavanje...</div>`;
+				detailsModal.show();
+
+				try {
+					const response = await fetch(`?handler=Details&id=${id}`);
+					if (!response.ok) throw new Error(`HTTP ${response.status}`);
+					renderDetails(await response.json());
+				} catch {
+					detailsBody.innerHTML = `<div class="alert alert-danger mb-0">Greška pri učitavanju detalja.</div>`;
+				}
+			};
+
+		})();
+	</script>
+}

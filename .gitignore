@@ -28,6 +28,9 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 
+# VS Studio
+.vs/
+
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
@@ -55,3 +58,7 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+#Credentials / Publish
+WOZ-Database.publish.xml
+WO-Zadatak/appsettings.json

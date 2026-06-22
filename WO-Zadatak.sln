@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WO-Zadatak", "WO-Zadatak\WO-Zadatak.csproj", "{F39C95A0-8259-4D03-BA3C-884424479D39}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "WOZ-Database", "WOZ-Database\WOZ-Database.sqlproj", "{0A36A277-F2CB-4583-BACF-6923729EC74B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F39C95A0-8259-4D03-BA3C-884424479D39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F39C95A0-8259-4D03-BA3C-884424479D39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F39C95A0-8259-4D03-BA3C-884424479D39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F39C95A0-8259-4D03-BA3C-884424479D39}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A36A277-F2CB-4583-BACF-6923729EC74B}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9B675D2E-4601-4532-B4FB-7B455E1373D9}
+	EndGlobalSection
+EndGlobal

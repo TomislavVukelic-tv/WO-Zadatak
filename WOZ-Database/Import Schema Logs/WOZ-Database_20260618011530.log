@@ -1,0 +1,88 @@
+18.6.2026. 15:15:30	This log contains information about the import schema operation into project 'WOZ-Database' on computer 'DETHO-PC' by user 'tommy'.
+18.6.2026. 15:15:30	Import of database schema has started.
+18.6.2026. 15:15:38	Gathering database credentials
+18.6.2026. 15:15:38	Gathering database options
+18.6.2026. 15:15:38	Gathering generic database scoped configuration option
+18.6.2026. 15:15:38	Gathering users
+18.6.2026. 15:15:38	Gathering roles
+18.6.2026. 15:15:38	Gathering application roles
+18.6.2026. 15:15:38	Gathering role memberships
+18.6.2026. 15:15:38	Gathering filegroups
+18.6.2026. 15:15:38	Gathering full-text catalogs
+18.6.2026. 15:15:38	Gathering assemblies
+18.6.2026. 15:15:38	Gathering certificates
+18.6.2026. 15:15:38	Gathering asymmetric keys
+18.6.2026. 15:15:38	Gathering symmetric keys
+18.6.2026. 15:15:38	Gathering encrypted symmetric keys
+18.6.2026. 15:15:38	Gathering schemas
+18.6.2026. 15:15:38	Gathering XML schema collections
+18.6.2026. 15:15:38	Gathering user-defined data types
+18.6.2026. 15:15:38	Gathering user-defined types
+18.6.2026. 15:15:38	Gathering table types
+18.6.2026. 15:15:38	Gathering unique keys for table types
+18.6.2026. 15:15:38	Gathering primary keys for table types
+18.6.2026. 15:15:38	Gathering indexes for table types
+18.6.2026. 15:15:38	Gathering check constraints for table types
+18.6.2026. 15:15:38	Gathering default constraints for table types
+18.6.2026. 15:15:38	Gathering partition functions
+18.6.2026. 15:15:38	Gathering partition schemes
+18.6.2026. 15:15:38	Gathering functions
+18.6.2026. 15:15:38	Gathering encrypted functions
+18.6.2026. 15:15:38	Gathering aggregates
+18.6.2026. 15:15:38	Gathering procedures
+18.6.2026. 15:15:38	Gathering encrypted procedures
+18.6.2026. 15:15:38	Gathering tables
+18.6.2026. 15:15:38	Gathering primary keys
+18.6.2026. 15:15:38	Gathering unique constraints
+18.6.2026. 15:15:38	Gathering foreign keys
+18.6.2026. 15:15:38	Gathering default constraints
+18.6.2026. 15:15:38	Gathering check constraints
+18.6.2026. 15:15:38	Gathering views
+18.6.2026. 15:15:38	Gathering encrypted views
+18.6.2026. 15:15:38	Gathering indexes
+18.6.2026. 15:15:38	Gathering statistics
+18.6.2026. 15:15:38	Gathering full-text index stoplists
+18.6.2026. 15:15:38	Gathering search property lists
+18.6.2026. 15:15:38	Gathering search properties
+18.6.2026. 15:15:38	Gathering full-text indexes
+18.6.2026. 15:15:38	Gathering column store indexes
+18.6.2026. 15:15:38	Gathering spatial indexes
+18.6.2026. 15:15:38	Gathering XML indexes
+18.6.2026. 15:15:38	Gathering Selective XML indexes
+18.6.2026. 15:15:38	Gathering encrypted triggers
+18.6.2026. 15:15:38	Gathering triggers
+18.6.2026. 15:15:38	Gathering encrypted and clr ddl triggers
+18.6.2026. 15:15:38	Gathering ddl triggers
+18.6.2026. 15:15:38	Creating edge constraints
+18.6.2026. 15:15:38	Gathering synonyms
+18.6.2026. 15:15:38	Gathering defaults
+18.6.2026. 15:15:38	Gathering data constraint uddt bindings
+18.6.2026. 15:15:38	Gathering rules
+18.6.2026. 15:15:38	Gathering data constraint uddt bindings
+18.6.2026. 15:15:38	Gathering message types
+18.6.2026. 15:15:38	Gathering queues
+18.6.2026. 15:15:38	Gathering contracts
+18.6.2026. 15:15:38	Gathering services
+18.6.2026. 15:15:38	Gathering event notifications
+18.6.2026. 15:15:38	Gathering remote service bindings
+18.6.2026. 15:15:38	Gathering broker priorities
+18.6.2026. 15:15:38	Gathering signatures
+18.6.2026. 15:15:38	Gathering compression options
+18.6.2026. 15:15:38	Gathering sequence types
+18.6.2026. 15:15:38	Gathering security policies
+18.6.2026. 15:15:38	Gather column encryption keys
+18.6.2026. 15:15:38	Gathering column master keys
+18.6.2026. 15:15:38	Gathering external data sources
+18.6.2026. 15:15:38	Gathering external file formats
+18.6.2026. 15:15:38	Gathering external tables
+18.6.2026. 15:15:38	Gathering XML index compression options
+18.6.2026. 15:15:38	Gathering extended properties
+18.6.2026. 15:15:38	Gathering assemblies
+18.6.2026. 15:15:38	Gathering credentials
+18.6.2026. 15:15:38	Gathering logins
+18.6.2026. 15:15:38	Gathering server audits
+18.6.2026. 15:15:39	Scanning project for duplicate elements
+18.6.2026. 15:15:39	Finished duplicate element processing
+18.6.2026. 15:15:40	Finished importing database.
+18.6.2026. 15:15:40	A summary of the import was saved to the following location: D:\C#\source\WO-Zadatak\WOZ-Database\Import Schema Logs\WOZ-Database_20260618011530.log
+18.6.2026. 15:15:40	Click Finish to continue...
